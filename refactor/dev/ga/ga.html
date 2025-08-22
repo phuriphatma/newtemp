@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>GA Calculator</title>
+	<meta name="viewport"
+		content="width=device-width, initial-scale=1, user-scalable=no, interactive-widget=resizes-content">
+	<meta name="theme-color" content="#007cba">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<meta name="apple-mobile-web-app-title" content="ucal">
+	<link rel="manifest" href="manifest-ga.json">
+
+	<link rel="stylesheet" href="gastyles.css" />
+	<!-- Flatpickr CSS -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+
+<body>
+	<tab-buttons></tab-buttons>
+
+
+	<!-- GA Calculator Tab (Only this tab will be visible) -->
+	<div id="ga-calculator" class="tab-content active">
+		<div class="container">
+			<div class="form-section">
+				<h2>4-Box GA Calculator with LMP, EDC</h2>
+
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+					<div id="connection-status"
+						style="padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">
+						&#128241; Checking...
+					</div>
+					<button onclick="toggleInstructions()"
+						style="background: #f8f9fa; color: #6c757d; border: 1px solid #dee2e6; border-radius: 4px; width: 24px; height: 24px; font-size: 12px; cursor: pointer; padding: 0; display: inline-flex; align-items: center; justify-content: center;">
+						?
+					</button>
+				</div>
+
+				<div id="instructions"
+					style="background: #f8f9fa; border: 1px solid #dee2e6; padding: 12px; border-radius: 6px; margin-bottom: 15px; display: none; font-size: 13px;">
+					<h4 style="margin: 0 0 8px 0; color: #495057; font-size: 14px;">How to Use:</h4>
+					<ul style="margin: 8px 0; padding-left: 18px; color: #6c757d;">
+						<li><strong>LMP/EDC:</strong> Enter Last Menstrual Period or Expected Date of Confinement
+							(optional)</li>
+						<li><strong>Known Date/GA:</strong> Enter a date where you know the exact gestational age
+						</li>
+						<li><strong>Calculated Date/GA:</strong> Enter a date to calculate what the GA would be</li>
+						<li><strong>Clear buttons:</strong> Use individual clear buttons to reset specific sections
+						</li>
+					</ul>
+					<p style="margin: 8px 0 0 0; font-size: 12px; color: #868e96; font-style: italic;">Tip: You can
+						mix and match any combination of inputs.</p>
+				</div>
+
+				<h3>LMP</h3>
+				<input type="date" id="lmp" placeholder="LMP (optional)">
+
+				<h3>EDC</h3>
+				<input type="date" id="edc" placeholder="EDC (optional)">
+
+				<button onclick="clearLmpEdc()"
+					style="background: #6c757d; color: white; border: none; border-radius: 4px;">Clear LMP /
+					EDC</button>
+
+				<h3>Known Date / GA</h3>
+				<input type="date" id="dateA" placeholder="Date A (known GA)">
+				<input type="text" id="gaA" placeholder="GA on Date A (e.g. 10+3)">
+
+				<button onclick="clearKnownDateGA()"
+					style="background: #6c757d; color: white; border: none; border-radius: 4px;">Clear Known Date /
+					GA</button>
+
+				<h3>Calculated Date / GA</h3>
+				<input type="date" id="dateB" placeholder="Date B (to find GA)">
+				<input type="text" id="gaB" placeholder="GA on Date B (e.g. 12+0)">
+
+				<button onclick="clearCalculatedDateGA()"
+					style="background: #6c757d; color: white; border: none; border-radius: 4px;">Clear Calculated
+					Date / GA</button>
+
+				<button onclick="calculate()"
+					style="background: #007cba; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: 500; padding: 12px;">Calculate</button>
+
+				<pre id="output"></pre>
+			</div>
+
+			<div class="calendar-section">
+				<h3>Calendar View</h3>
+				<div id="calendar"></div>
+
+				<h3>Pregnancy Wheel</h3>
+				<div id="pregnancy-wheel-container">
+					<svg id="pregnancy-wheel" width="400" height="400" viewBox="0 0 400 400">
+						<!-- Outer circle -->
+						<circle cx="200" cy="200" r="180" stroke="#333" stroke-width="2" fill="none"></circle>
+						<!-- Inner circle (rotatable) -->
+						<g id="inner-circle">
+							<circle cx="200" cy="200" r="140" stroke="#666" stroke-width="2" fill="none"></circle>
+						</g>
+					</svg>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="../utils/tabs.js"></script>
+	<script src="../utils/footer.js"></script>
+	<script src="gacalculator.js"></script>
+
+	<!-- Flatpickr JS -->
+	<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+
+	<script>
+		// Inline calendar view (read-only)
+		flatpickr("#calendar", {
+			inline: true,
+			dateFormat: "Y-m-d",
+			defaultDate: new Date(),
+			disableMobile: true
+		});
+	</script>
+
+	<!-- Service Worker Registration -->
+	<script>
+		if ('serviceWorker' in navigator) {
+			navigator.serviceWorker.register('sw.js');
+		}
+	</script>
+
+	<app-footer></app-footer>
+</body>
+
+</html>
