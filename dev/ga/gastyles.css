@@ -1,0 +1,145 @@
+		body {
+		    font-family: sans-serif;
+		    padding: 20px;
+		    max-width: 1200px;
+		    margin: auto;
+		    position: relative;
+		    min-height: 100vh;
+		    /* Improve scroll behavior */
+		    scroll-behavior: smooth;
+		    /* Prevent scroll anchoring issues */
+		    overflow-anchor: none;
+		}
+
+		input,
+		button {
+		    width: 100%;
+		    padding: 10px;
+		    margin: 10px 0;
+		    font-size: 16px;
+		}
+
+		/* Mobile viewport fix for keyboard */
+		@media (max-width: 768px) {
+
+		    html,
+		    body {
+		        height: 100vh;
+		        height: 100dvh;
+		        /* Dynamic viewport height */
+		        overflow-x: hidden;
+		        margin: 0;
+		        padding: 0;
+		        /* Fix smooth scrolling to top */
+		        scroll-behavior: smooth;
+		    }
+
+		    body {
+		        padding: 0;
+		        /* Remove any potential scroll barriers */
+		        position: relative;
+		    }
+
+		    .tab-container {
+		        padding: 10px;
+		        padding-bottom: 50px;
+		        /* Ensure smooth scrolling within container */
+		        scroll-behavior: smooth;
+		    }
+
+		    /* Add padding to tab buttons on mobile */
+		    .tab-buttons {
+		        padding-top: 29px;
+		    }
+
+		    .average-inputs {
+		        margin: 10px 0;
+		    }
+
+		    .input-row {
+		        margin: 5px 0;
+		    }
+
+		    input {
+		        font-size: 16px;
+		        /* Prevents zoom on iOS */
+		        padding: 12px;
+		    }
+		}
+
+		h2 {
+		    text-align: center;
+		}
+
+		pre {
+		    background: #f9f9f9;
+		    padding: 10px;
+		    white-space: pre-wrap;
+		}
+
+		.container {
+		    display: flex;
+		    flex-wrap: wrap;
+		    gap: 20px;
+		}
+
+		.form-section {
+		    flex: 1 1 300px;
+		}
+
+		.calendar-section {
+		    flex: 1 1 300px;
+		}
+
+		#pregnancy-wheel-container {
+		    position: relative;
+		    width: 400px;
+		    height: 400px;
+		    margin: auto;
+		}
+
+		#pregnancy-wheel {
+		    display: block;
+		}
+
+		/* Tab styles */
+		.tab-container {
+		    margin-bottom: 20px;
+		}
+
+		.tab-buttons {
+		    display: flex;
+		    gap: 0;
+		    margin-bottom: 20px;
+		}
+
+		.tab-button {
+		    flex: 1;
+		    padding: 15px;
+		    background: #f0f0f0;
+		    border: 1px solid #ccc;
+		    cursor: pointer;
+		    transition: background-color 0.3s;
+		    margin: 0;
+		}
+
+		.tab-button.active {
+		    background: #007cba;
+		    color: white;
+		}
+
+		.tab-button:hover {
+		    background: #e0e0e0;
+		}
+
+		.tab-button.active:hover {
+		    background: #005a87;
+		}
+
+		.tab-content {
+		    display: none;
+		}
+
+		.tab-content.active {
+		    display: block;
+		}
